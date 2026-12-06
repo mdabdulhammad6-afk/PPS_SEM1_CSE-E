@@ -1,0 +1,22 @@
+int** matrixReshape(int** mat, int matSize, int* matColSize, int r, int c, int* returnSize, int** returnColumnSizes) {
+     int m = matSize;
+     int n = matColSize[0];
+     int R = r;
+     int C = c;
+     if (m * n != r * c) {
+        R = m;
+        C = n;
+     }
+     *returnSize = R;
+     *returnColumnSizes = (int*)malloc(R * sizeof(int));
+     int** result = (int**)malloc(R * sizeof(int*));
+     for (int i = 0; i< R; i++) {
+        result[i] = (int*)malloc (C * sizeof(int));
+        (*returnColumnSizes)[i] = C;
+     }
+     for (int k = 0; k < R * C; k++) {
+        result[k / C][k % C] = mat[k /n][k % n];
+     }
+     return result;
+      
+}
